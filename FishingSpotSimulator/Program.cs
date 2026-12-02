@@ -16,71 +16,74 @@ spot2.DelayMs = 750;
 //spot2.DelayMs = -100;  - brukt for å teste error
 
 // meny
-Console.WriteLine("=== Fishing Spot Simulator ===");
-Console.WriteLine("=== 1. Thread Simulation ===");
-Console.WriteLine("=== 2. Async Simulation ===");
-Console.WriteLine("=== 0. Exit ===");
-Console.WriteLine("Choose: ");
 
-string choice = Console.ReadLine() ?? "";
-
-switch (choice)
+while (true)
 {
-    case "1":
-        Console.WriteLine("Starting Thread Simulation...");
-        break;
+    Console.WriteLine("=== Fishing Spot Simulator ===");
+    Console.WriteLine("=== 1. Thread Simulation ===");
+    Console.WriteLine("=== 2. Async Simulation ===");
+    Console.WriteLine("=== 0. Exit ===");
+    Console.WriteLine("Choose: ");
 
-    case "2":
-        Console.WriteLine("Starting Async Simulation...");
-        break;
+    string choice = Console.ReadLine() ?? "";
 
-    case "0":
-        Console.WriteLine("Exiting...");
-        break;
+    switch (choice)
+    {
+        case "1":
+            Console.WriteLine("Starting Thread Simulation...");
 
-    default:
-        Console.WriteLine("Invalid choice!");
-        break;
-}
+                //Threads ↓
+                var simulator = new ThreadSimulator();
 
-//Threads ↓
+                var thread1 = new Thread(() => simulator.CheckSpot(spot));
 
-var simulator = new ThreadSimulator();
+                var thread2 = new Thread(() => simulator.CheckSpot(spot2));
 
-var thread1 = new Thread(() => simulator.CheckSpot(spot));
+                thread1.Start();
+                thread2.Start();
 
-var thread2 = new Thread(() => simulator.CheckSpot(spot2));
+                //join gjør at main.thread venter på begge ↓
 
-thread1.Start();
-thread2.Start();
+                thread1.Join();
+                thread2.Join();
 
-//join gjør at main.thread venter på begge ↓
+                Console.WriteLine("All fishing spots checked!");
+            break;
 
-thread1.Join();
-thread2.Join();
+        case "2":
+            Console.WriteLine("Starting Async Simulation...");
+            
+            //Kobler til async simulator ↓
+            var asyncSimulator = new AsyncSimulator();
 
-Console.WriteLine("All fishing spots checked!");
+            // await asyncSimulator.CheckSpotAsync(spot); - Fjernes for å kjøre flere samtidig
 
-//Kobler til async simulator ↓
+            // Hadde først kjørt bare kjørt spot (Liaskjeret/1 objekt), når den var ferdig kjørt spot2 = Sekvensiell kjøring ↓
 
-var asyncSimulator = new AsyncSimulator();
+            // await asyncSimulator.CheckSpotAsync(spot);  
+            // await asyncSimulator.CheckSpotAsync(spot2);
 
-// await asyncSimulator.CheckSpotAsync(spot); - Fjernes for å kjøre flere samtidig
+            try  // prøver å sjekke begge spot / spot1
+            {
+                await Task.WhenAll // Kjører flere async-operasjoner samtidig og venter til alle er ferdige
+                (
+                    asyncSimulator.CheckSpotAsync(spot),
+                    asyncSimulator.CheckSpotAsync(spot2)
+                );
+            }
+            catch (Exception ex)  // handler unntak/feil
+            {
+                Console.WriteLine($"Error: {ex.Message}"); // info om feilmelding
+            }
 
-// Hadde først kjørt bare kjørt spot (Liaskjeret/1 objekt), når den var ferdig kjørt spot2 = Sekvensiell kjøring ↓
-// await asyncSimulator.CheckSpotAsync(spot);  
-// await asyncSimulator.CheckSpotAsync(spot2);
+            break;
 
+        case "0":
+            Console.WriteLine("Exiting...");
+            return;   // break - exits switch, return - exits method
 
-try  // prøver å sjekke begge spot / spot1
-{
-    await Task.WhenAll // Kjører flere async-operasjoner samtidig og venter til alle er ferdige
-    (
-        asyncSimulator.CheckSpotAsync(spot),
-        asyncSimulator.CheckSpotAsync(spot2)
-    );
-}
-catch (Exception ex)  // handler unntak/feil
-{
-    Console.WriteLine($"Error: {ex.Message}"); // info om feilmelding
+        default:
+            Console.WriteLine("Invalid choice!");
+            break;
+    }
 }
