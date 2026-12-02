@@ -7,7 +7,7 @@ public class ThreadSimulator
         for (int i = 0; i <= spot.MaxCheckpoints; i++)
         {
             Console.WriteLine($"Checkpoint {spot.Name} {i}");
-            Thread.Sleep(spot.DelayMs);
+            Thread.Sleep(spot.DelayMs);   // Kan ikke arbeide i X tid. Kan ikke gjøre annet i mellomtiden.
         }
         Console.WriteLine($"{spot.Name} Check complete!");
     }

@@ -12,3 +12,4 @@ C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\refint\Fishi
 C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.pdb
 C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.genruntimeconfig.cache
 C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\ref\FishingSpotSimulator.dll
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.sourcelink.json

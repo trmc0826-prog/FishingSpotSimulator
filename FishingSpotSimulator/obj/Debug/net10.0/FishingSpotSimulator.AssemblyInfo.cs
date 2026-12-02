@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FishingSpotSimulator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ad7a8d1ee6c92b946e243f542cb6790c052e5468")]
 [assembly: System.Reflection.AssemblyProductAttribute("FishingSpotSimulator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FishingSpotSimulator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
