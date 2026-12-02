@@ -1,0 +1,14 @@
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\bin\Debug\net10.0\FishingSpotSimulator.exe
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\bin\Debug\net10.0\FishingSpotSimulator.deps.json
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\bin\Debug\net10.0\FishingSpotSimulator.runtimeconfig.json
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\bin\Debug\net10.0\FishingSpotSimulator.dll
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\bin\Debug\net10.0\FishingSpotSimulator.pdb
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.AssemblyInfoInputs.cache
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.AssemblyInfo.cs
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.csproj.CoreCompileInputs.cache
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.dll
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\refint\FishingSpotSimulator.dll
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.pdb
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\FishingSpotSimulator.genruntimeconfig.cache
+C:\Users\espen\Desktop\Drone\FishingSpotSimulator\obj\Debug\net10.0\ref\FishingSpotSimulator.dll
