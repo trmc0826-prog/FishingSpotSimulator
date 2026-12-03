@@ -7,7 +7,7 @@ spot.MaxCheckpoints = 5;
 spot.DelayMs = 500;
 
 // Spot 2 ↓
- 
+
 var spot2 = new FishingSpot();
 
 spot2.Name = "Hordnes";
@@ -32,6 +32,26 @@ while (true)
         case "1":
             Console.WriteLine("Starting Thread Simulation...");
 
+
+                // sjekker om navn er invalid
+                if (string.IsNullOrWhiteSpace(spot.Name)
+                ||  string.IsNullOrWhiteSpace(spot2.Name))
+                {
+                    Console.WriteLine("Error, spot name is invalid");
+                    break;
+                }
+
+                // sjekker om delay er invalid
+                if (spot.DelayMs < 0 || spot2.DelayMs < 0)
+                {
+                    Console.WriteLine("Spot delay is currenty invalid");
+                }
+                if (spot.MaxCheckpoints < 0 || spot2.MaxCheckpoints < 0)
+                {
+                    Console.WriteLine("Invalid checkpoints, returning to menu");
+                    break;
+                }
+
                 //Threads ↓
                 var simulator = new ThreadSimulator();
 
@@ -52,7 +72,7 @@ while (true)
 
         case "2":
             Console.WriteLine("Starting Async Simulation...");
-            
+
             //Kobler til async simulator ↓
             var asyncSimulator = new AsyncSimulator();
 
@@ -60,7 +80,7 @@ while (true)
 
             // Hadde først kjørt bare kjørt spot (Liaskjeret/1 objekt), når den var ferdig kjørt spot2 = Sekvensiell kjøring ↓
 
-            // await asyncSimulator.CheckSpotAsync(spot);  
+            // await asyncSimulator.CheckSpotAsync(spot);
             // await asyncSimulator.CheckSpotAsync(spot2);
 
             try  // prøver å sjekke begge spot / spot1
